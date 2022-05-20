@@ -71,3 +71,7 @@ export async function summarizeSessions(limit: number = 5): Promise<SessionEntry
   const entries = await readHistory();
   return entries.slice(-limit).reverse();
 }
+
+export async function readHistoryEntries(): Promise<SessionEntry[]> {
+  return readHistory();
+}
