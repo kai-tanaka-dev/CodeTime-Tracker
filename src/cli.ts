@@ -1,6 +1,7 @@
 import chalk from 'chalk';
 import { Command } from 'commander';
 import { describeNextSession } from './generator.js';
+import { exportJournal } from './exporter.js';
 import { readHistoryEntries, recordSession, summarizeSessions } from './sessionStore.js';
 import { formatHistory } from './formatters.js';
 import { domainSnapshot, energySnapshot } from './insight.js';
@@ -43,6 +44,16 @@ export function withSessionCommands(program: Command) {
     .action(async (options) => {
       const history = await summarizeSessions(Number(options.keep));
       console.log(formatHistory(history));
+    });
+
+  program
+    .command('export')
+    .description('Write the latest sessions to a markdown journal')
+    .option('--keep <count>', 'Number of entries to include', '6')
+    .action(async (options) => {
+      const history = await summarizeSessions(Number(options.keep));
+      const target = await exportJournal(history, Number(options.keep));
+      console.log(chalk.blue('Journal refreshed:'), target);
     });
 
   program
