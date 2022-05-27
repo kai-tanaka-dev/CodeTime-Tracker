@@ -8,7 +8,8 @@
     "start": "ts-node src/index.ts",
     "build": "tsc",
     "format": "prettier --write src",
-    "lint": "eslint src --ext .ts"
+    "lint": "eslint src --ext .ts",
+    "test": "ts-node tests/insight.test.ts"
   },
   "bin": {
     "aurora-pulse": "src/index.ts"
