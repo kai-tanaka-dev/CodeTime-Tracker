@@ -1,0 +1,21 @@
+# Node and tooling caches
+node_modules/
+dist/
+coverage/
+
+# Local env files
+.env
+.env.local
+
+# Editor helpers
+.vscode/
+.idea/
+
+# Build artifacts
+exports/*.md
+data/session-history.json
+npm-debug.log
+
+# keep the AGENTS guidance private even though it lives at the repo root
+AGENTS.md
+*** End of File
